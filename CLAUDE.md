@@ -1,0 +1,18 @@
+## vimhelp2md.py
+
+Converts a vim help format file to Markdown. Usage:
+
+```
+python3 vimhelp2md.py <input_file> [output_file]
+```
+
+If `output_file` is omitted, the result is printed to stdout.
+
+Conversion rules applied:
+
+- **Horizontal rules** — 5 or more dashes become `---` (consecutive rules collapse into one). The first non-empty line following the rule becomes a `##` heading; a trailing `~` on that line is stripped.
+- **All-caps headings** — lines consisting only of uppercase letters and spaces (e.g. `CEILING AND FLOOR`) become `###` headings in title case.
+- **Bullet points** — lines starting with `- ` are joined with any following indented continuation lines into a single line.
+- **Code blocks** — a line ending with `>` opens a fenced code block (` ``` `). Leading blank lines inside the block are skipped. The block closes on a blank line, a lone `<`, or a non-indented line.
+- **Vim modeline** — a trailing line whose content (after stripping leading whitespace) starts with `vim:` is removed.
+
