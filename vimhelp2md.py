@@ -60,15 +60,13 @@ def convert(text):
             # Skip leading blank lines before code content begins
             while i < n and lines[i].strip() == '':
                 i += 1
-            # Collect code lines until blank line, <, or non-indented line
+            # Collect code lines until lone < or non-indented line
             while i < n:
                 code_line = lines[i]
                 if code_line.strip() == '<':
                     i += 1
                     break
-                elif code_line.strip() == '':
-                    break
-                elif code_line[0] not in (' ', '\t'):
+                elif code_line.strip() != '' and code_line[0] not in (' ', '\t'):
                     break
                 output.append(code_line)
                 i += 1
