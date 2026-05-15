@@ -44,6 +44,17 @@ def convert(text):
                 i += 1
             continue
 
+        # Heading with trailing ~: emit a horizontal rule then a level-2 heading
+        if stripped.endswith('~'):
+            heading = stripped.rstrip('~').strip()
+            if output and output[-1] != '':
+                output.append('')
+            output.append('---')
+            output.append('')
+            output.append(f'## {heading}')
+            i += 1
+            continue
+
         # All-uppercase heading (letters and spaces only)
         if re.match(r'^[A-Z][A-Z ]+$', stripped):
             output.append(f'### {stripped.title()}')
