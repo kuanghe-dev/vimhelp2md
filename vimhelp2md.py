@@ -22,8 +22,8 @@ def convert(text):
         line = lines[i]
         stripped = line.strip()
 
-        # Horizontal rule: 5+ dashes
-        if re.match(r'^-{5,}$', stripped):
+        # Horizontal rule: 5+ dashes or equals signs
+        if re.match(r'^(-{5,}|={5,})$', stripped):
             if output and output[-1] != '':
                 output.append('')
             output.append('---')
@@ -33,7 +33,7 @@ def convert(text):
             while i < n:
                 if lines[i].strip() == '':
                     i += 1
-                elif re.match(r'^-{5,}$', lines[i].strip()):
+                elif re.match(r'^(-{5,}|={5,})$', lines[i].strip()):
                     i += 1
                 else:
                     break
